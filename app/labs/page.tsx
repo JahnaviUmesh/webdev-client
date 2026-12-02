@@ -24,7 +24,10 @@ export default function Labs() {
           <Link href="/labs/lab4" id="wd-lab4-link">Lab 4</Link>
         </li>
         <li>
-          <Link href="/labs/lab5">Lab 5</Link>
+          <Link href="/labs/lab5" id="wd-lab5-link">Lab 5</Link>
+        </li>
+        <li>
+          <Link href="/labs/lab6" id="wd-lab6-link">Lab 6</Link>
         </li>
         <li>
           <Link href="/" id="wd-kambaz-link">Kambaz</Link>

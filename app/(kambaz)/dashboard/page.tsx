@@ -40,6 +40,9 @@ export default function Dashboard() {
       setAllCourses([]);
     }
   };
+  const reload = async () => {
+    await Promise.all([fetchCourses(), fetchAllCourses()]);
+  };
   const isEnrolled = (courseId: string) => courses.some((c) => c._id === courseId);
   const enroll = async (courseId: string) => {
     await client.enrollIntoCourse(courseId);
@@ -50,18 +53,18 @@ export default function Dashboard() {
     await fetchCourses();
   };
   const addCourse = async () => {
-    const newCourse = await client.createCourse(course);
-    setCourses([...courses, newCourse]);
+    await client.createCourse(course);
     setCourse(emptyCourse);
+    await reload();
   };
   const deleteCourse = async (courseId: string) => {
     await client.deleteCourse(courseId);
-    setCourses(courses.filter((c) => c._id !== courseId));
+    await reload();
   };
   const updateCourse = async () => {
     await client.updateCourse(course);
-    setCourses(courses.map((c) => (c._id === course._id ? course : c)));
     setCourse(emptyCourse);
+    await reload();
   };
   useEffect(() => {
     fetchCourses();
@@ -101,7 +104,7 @@ export default function Dashboard() {
       <input value={course.number || ""} id="wd-course-number" placeholder="Course number"
         className="mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
         onChange={(e) => setCourse({ ...course, number: e.target.value })} />
-      <input type="date" value={course.startDate || ""} id="wd-course-start-date"
+      <input type="date" value={course.startDate ? course.startDate.slice(0, 10) : ""} id="wd-course-start-date"
         className="mb-3 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
         onChange={(e) => setCourse({ ...course, startDate: e.target.value })} />
       <hr />

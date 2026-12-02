@@ -28,22 +28,22 @@ export default function Profile() {
     <div id="wd-profile-screen" className="flex flex-col gap-2 max-w-sm">
       <h3>Profile</h3>
       <input id="wd-username" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.username}
+        value={profile.username ?? ""}
         onChange={(e) => setProfile({ ...profile, username: e.target.value })} />
       <input id="wd-password" type="password" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.password}
+        value={profile.password ?? ""}
         onChange={(e) => setProfile({ ...profile, password: e.target.value })} />
       <input id="wd-firstname" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.firstName}
+        value={profile.firstName ?? ""}
         onChange={(e) => setProfile({ ...profile, firstName: e.target.value })} />
       <input id="wd-lastname" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.lastName}
+        value={profile.lastName ?? ""}
         onChange={(e) => setProfile({ ...profile, lastName: e.target.value })} />
       <input id="wd-email" type="email" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.email}
+        value={profile.email ?? ""}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })} />
       <select id="wd-role" className="rounded border border-neutral-300 px-3 py-1.5"
-        value={profile.role}
+        value={profile.role ?? ""}
         onChange={(e) => setProfile({ ...profile, role: e.target.value })}>
         <option value="USER">User</option>
         <option value="ADMIN">Admin</option>
