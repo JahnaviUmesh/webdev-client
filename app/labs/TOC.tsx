@@ -49,7 +49,7 @@ export default function TOC() {
         </a>
       </li>
       <li>
-        <a href="https://webdev-server-vvny.onrender.com" id="wd-render-url"
+        <a href="https://webdev-server-ch6.onrender.com" id="wd-render-url"
            className="text-blue-700 underline" target="_blank" rel="noreferrer">
           Render Server URL
         </a>
